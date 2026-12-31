@@ -1,0 +1,30 @@
+{
+  "//": "INTENTIONALLY VULNERABLE TEST FIXTURE - do not deploy. Values are fake.",
+  "version": 1,
+  "projects": {
+    "support-portal": {
+      "projectType": "application",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "src/main.ts",
+            "server": "src/main.server.ts",
+            "ssr": { "entry": "src/server.ts" },
+            "serviceWorker": "ngsw-config.json",
+            "scripts": ["src/legacy/legacy-banner.js"],
+            "security": { "autoCsp": false, "allowedHosts": ["*"] }
+          },
+          "configurations": {
+            "production": {
+              "sourceMap": true,
+              "fileReplacements": [
+                { "replace": "src/environments/environment.ts", "with": "src/environments/environment.prod.ts" }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

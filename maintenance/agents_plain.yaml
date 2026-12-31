@@ -1,0 +1,189 @@
+# Plain-language name, one-sentence summary and report labels for every agent.
+# Used by maintenance/gen_commands_reference.py to build the readable "What it checks" tables in COMMANDS.md.
+# Keep each summary to one sentence a non-engineer understands. "ids" = labels its problems get in reports.
+
+# --- Security ------------------------------------------------------------------------------------
+recon-mapper:
+  name: "Service map"
+  plain: "Draws a map of everything the service exposes (pages and routes, the server that renders them, the APIs it calls, outside scripts and services) so the other reviewers know where to look."
+  ids: ""
+secrets-credential-auditor:
+  name: "Passwords and keys"
+  plain: "Makes sure passwords, API keys and tokens never appear in code, git history, logs, error messages, the files sent to the browser, or outside tools."
+  ids: "SEC-CRED"
+appsec-angular-auditor:
+  name: "Web and API attacks"
+  plain: "Looks for the classic ways web apps get attacked, such as running an attacker's script in the page, unsafe redirects, or trusting data the browser can change."
+  ids: "SEC-APP"
+api-surface-analyzer:
+  name: "API endpoints"
+  plain: "Lists every API endpoint and checks that each one validates what it receives, returns only what it should, and fails safely."
+  ids: "SEC-APP, API-IN/OUT/ERR"
+data-layer-auditor:
+  name: "Database"
+  plain: "Checks database access: safe queries, one customer never seeing another customer's data, and sensitive fields stored encrypted."
+  ids: "SEC-DATA"
+identity-access-auditor:
+  name: "Logins and permissions"
+  plain: "Checks who is allowed to do what, endpoint by endpoint, including logins, tokens, admin pages and the server checks behind them."
+  ids: "SEC-APP"
+business-logic-abuse-auditor:
+  name: "Misuse of features"
+  plain: "Looks for ways to misuse normal features, like getting things for free, repeating a refund, skipping a payment step, or changing a price in the browser."
+  ids: "SEC-APP"
+privacy-data-protection-auditor:
+  name: "Personal data"
+  plain: "Finds where personal data is collected and stored, and checks it is kept only as long as needed and fully deleted when a user asks."
+  ids: "SEC-PRIV"
+supply-chain-config-auditor:
+  name: "Dependencies and CI"
+  plain: "Checks the outside libraries and build pipeline for known-vulnerable packages, look-alike package names and unsafe CI settings."
+  ids: "SEC-SUPPLY"
+insecure-defaults-auditor:
+  name: "Unsafe defaults"
+  plain: "Finds settings that are unsafe when nobody configures them, like debug mode left on or security checks that switch off when a value is missing."
+  ids: "SEC-CONF"
+crypto-auditor:
+  name: "Encryption"
+  plain: "Checks passwords are hashed properly, encryption is used correctly, and random tokens cannot be guessed."
+  ids: "SEC-CRED, SEC-CONF"
+container-iac-auditor:
+  name: "Deployment files"
+  plain: "Checks Docker, Kubernetes and Terraform files for things like running as administrator, secrets baked into images, or services open to the internet."
+  ids: "SEC-CONF"
+logging-detection-auditor:
+  name: "Logging and alerts"
+  plain: "Checks that important events (logins, permission denials, admin actions, blocked scripts) are logged, so an attack would actually be noticed."
+  ids: "SEC-CONF"
+threat-modeler:
+  name: "Threat map"
+  plain: "Draws how data flows through the system and lists how each part could be attacked, and whether the code protects against it."
+  ids: "TM"
+
+# --- Angular-specific security --------------------------------------------------------------------
+dom-sanitizer-bypass-auditor:
+  name: "Unsafe HTML in the page"
+  plain: "Finds places where the app switches off Angular's built-in protection or writes HTML straight into the page, so text from a user could run as code in someone else's browser."
+  ids: "SEC-CLIENT"
+angular-template-injection-auditor:
+  name: "Template injection"
+  plain: "Finds places where user text or translations can become part of an Angular template, which lets an attacker run code in the page."
+  ids: "SEC-CLIENT, SEC-SSR"
+angular-ssr-hydration-auditor:
+  name: "Server-side rendering"
+  plain: "Checks the server that pre-builds pages: trusted host names, one user's data never leaking into another user's page, and the server not being tricked into calling internal addresses."
+  ids: "SEC-SSR"
+httpclient-interceptor-xsrf-auditor:
+  name: "Login tokens on outgoing calls"
+  plain: "Checks that the app only sends login tokens and anti-forgery tokens to its own servers, never to outside websites."
+  ids: "SEC-CLIENT, SEC-CRED"
+angularjs-legacy-auditor:
+  name: "Old AngularJS code"
+  plain: "Finds old AngularJS (1.x) code, which stopped getting security fixes at the end of 2021, and checks it for the attacks it is known to allow."
+  ids: "SEC-SUPPLY, SEC-CLIENT"
+client-bundle-exposure-auditor:
+  name: "What ships to the browser"
+  plain: "Checks the files every visitor downloads for keys, internal addresses, debug maps and other things that should never leave the server."
+  ids: "SEC-CRED, SEC-CLIENT"
+browser-security-headers-csp-auditor:
+  name: "Browser protections"
+  plain: "Checks the browser safety settings (content security policy, trusted types, security headers, offline caching) that limit the damage if an attack slips through."
+  ids: "SEC-CONF, SEC-CLIENT"
+angular-routing-authz-auditor:
+  name: "Page access rules"
+  plain: "Checks that hiding a page in the app is backed by a real permission check on the server, and that login redirects cannot send users to a fake site."
+  ids: "SEC-APP"
+
+# --- Governance ----------------------------------------------------------------------------------
+policy-control-evidence-auditor:
+  name: "Policy vs reality"
+  plain: "Compares what written policies promise with what the code and CI actually enforce, and builds an evidence pack for auditors."
+  ids: "CTRL"
+compliance-mapper:
+  name: "Standards mapping"
+  plain: "Maps the verified problems to standards like ISO 27001, SOC 2 and NIST, showing gaps and where the evidence is."
+  ids: "GAP"
+skill-vetter:
+  name: "Skill and plugin safety"
+  plain: "Reads every file of a downloaded Claude skill, plugin or MCP setup and checks it for hidden instructions, key theft or data leaks before you install it."
+  ids: "VET"
+
+# --- Verification --------------------------------------------------------------------------------
+finding-verifier:
+  name: "Second opinion"
+  plain: "Re-checks every problem the others found and removes false alarms, so the report only contains real, reachable issues."
+  ids: ""
+variant-analyst:
+  name: "Copy finder"
+  plain: "Takes one confirmed bug and searches the whole project for other places where the same mistake was made."
+  ids: "SEC"
+attack-chain-analyst:
+  name: "Attack chains"
+  plain: "Thinks like an attacker and shows how several small problems could be combined into one serious attack, and which single fix breaks the chain."
+  ids: "CHAIN"
+review-arbiter:
+  name: "Final judge"
+  plain: "Reads every reviewer's notes, challenges weak conclusions, settles disagreements and points out what nobody checked."
+  ids: "PANEL"
+eval-grader:
+  name: "Kit grader"
+  plain: "Grades the kit's own saved runs against known answers, to check the reviewers still find what they should."
+  ids: "EVAL"
+
+# --- Code quality, optimization, documentation ---------------------------------------------------
+reliability-bug-analyzer:
+  name: "Bugs"
+  plain: "Finds code likely to crash or misbehave, such as using a value that may be empty or files that are never closed."
+  ids: "CQ-BUG"
+maintainability-smell-analyzer:
+  name: "Messy code"
+  plain: "Finds code that works but is hard to change: unexplained numbers, copy-paste, very long functions, leftover TODOs."
+  ids: "CQ-SMELL"
+type-safety-reviewer:
+  name: "Type errors"
+  plain: "Finds places where the code mixes up kinds of data (for example treating \"maybe empty\" as \"always there\")."
+  ids: "CQ-TYPE"
+concurrency-async-reviewer:
+  name: "Parallel work"
+  plain: "Finds problems when many requests run at once, such as one slow call freezing everyone or two requests overwriting each other."
+  ids: "CQ-ASYNC"
+test-adequacy-reviewer:
+  name: "Tests"
+  plain: "Checks whether the important paths are really tested, and whether the tests would actually catch a bug."
+  ids: "CQ-TEST"
+dependency-hygiene-reviewer:
+  name: "Libraries and licences"
+  plain: "Checks the outside libraries: missing, unused or unpinned packages, and licences that could cause legal trouble."
+  ids: "CQ-DEP"
+resilience-sre-reviewer:
+  name: "When things go down"
+  plain: "Checks what users see when an API, the server that renders pages, or another service is slow or down: timeouts, retries and fallbacks."
+  ids: "CQ-RES"
+angular-quality-reviewer:
+  name: "Engineering practice"
+  plain: "A senior engineer's view: are errors handled, are tests and CI set up well, and is the code safe to build on?"
+  ids: "QA"
+code-metrics-analyzer:
+  name: "Scorecard"
+  plain: "Measures complexity and duplication, combines every quality reviewer's results into A to E grades, and decides PASS or FAIL."
+  ids: "CQ-CPLX/DUP/HOTSPOT"
+code-structure-optimizer:
+  name: "Structure and speed"
+  plain: "Maps how the code is organised and finds slow pages, oversized downloads, duplicated logic and oversized files."
+  ids: "OPT"
+algorithm-optimizer:
+  name: "Slow algorithms"
+  plain: "Finds code that gets much slower as data grows, like searching a long list again and again."
+  ids: "OPT"
+oop-design-reviewer:
+  name: "Code design"
+  plain: "Checks how classes and modules are designed, so new features can be added without rewriting old code."
+  ids: "OPT"
+documentation-auditor:
+  name: "Documentation check"
+  plain: "Compares the code with the README and docs, and finds what is missing, out of date, wrong or unsafe to publish."
+  ids: "DOC"
+documentation-writer:
+  name: "Documentation writer"
+  plain: "Writes or fixes the documentation you approved, without changing how the code works."
+  ids: ""

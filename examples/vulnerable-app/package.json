@@ -1,0 +1,30 @@
+{
+  "//": "INTENTIONALLY VULNERABLE TEST FIXTURE - do not deploy. Values are fake.",
+  "name": "support-portal",
+  "version": "0.3.0",
+  "private": true,
+  "scripts": {
+    "start": "ng serve",
+    "build": "ng build",
+    "serve:ssr": "node dist/support-portal/server/server.mjs"
+  },
+  "dependencies": {
+    "@angular/common": "20.3.10",
+    "@angular/compiler": "20.3.10",
+    "@angular/core": "20.3.10",
+    "@angular/platform-browser": "20.3.10",
+    "@angular/platform-server": "20.3.10",
+    "@angular/router": "20.3.10",
+    "@angular/service-worker": "20.3.10",
+    "@angular/ssr": "20.3.10",
+    "angular": "1.8.3",
+    "express": "^5.1.0",
+    "ngx-toastr": "19.0.2",
+    "rxjs": "~7.8.0"
+  },
+  "devDependencies": {
+    "@angular/build": "20.3.10",
+    "@angular/cli": "20.3.10",
+    "typescript": "~5.8.0"
+  }
+}
